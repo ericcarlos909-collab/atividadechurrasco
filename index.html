@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Churrasco</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 20px; color: #333; }
+        .container { background: white; max-width: 800px; margin: 0 auto; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #b71c1c; border-bottom: 2px solid #b71c1c; padding-bottom: 10px; }
+        h2 { color: #d32f2f; margin-top: 30px; }
+        .resumo { background-color: #ffebee; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #b71c1c; }
+        .item { display: flex; align-items: center; padding: 10px; border-bottom: 1px solid #ddd; }
+        .item:last-child { border-bottom: none; }
+        .emoji-img { font-size: 40px; margin-right: 20px; min-width: 50px; text-align: center; }
+        .detalhes { font-size: 16px; }
+        .lista-convidados { display: flex; flex-wrap: wrap; gap: 10px; list-style-type: none; padding: 0; }
+        .lista-convidados li { background: #e0e0e0; padding: 8px 12px; border-radius: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>CHURRASCO CARLOS ERIC DE ARAÚJO DE SOUSA</h1>
+
+        <h2>Dados de Consumo (30 Convidados)</h2>
+        <div class="resumo">
+            <p><strong>Média de Consumo por Pessoa:</strong> ~400g de alimentos sólidos e ~1.5L de líquidos.</p>
+            <p><strong>Necessidade Total Calculada:</strong> 12 kg de Sólidos e 45 Litros de Líquidos.</p>
+        </div>
+
+        <h2>Lista de Convidados (30)</h2>
+        <ul id="lista-convidados" class="lista-convidados"></ul>
+
+        <h2>Lista Completa de Compras</h2>
+        <div id="lista-compras"></div>
+    </div>
+
+    <script>
+        // Array com 30 convidados para cumprir a exigência 1.b
+        const convidados = [
+            "Paula com dois filhos", "João", "Maria", "Pedro", "Ana",
+            "Marcos", "Lucas", "Mariana", "José", "Fernanda",
+            "Rafael", "Juliana", "Carlos", "Camila", "Bruno",
+            "Letícia", "Diego", "Amanda", "Thiago", "Beatriz",
+            "Rodrigo", "Larissa", "Gustavo", "Natália", "Felipe",
+            "Tatiane", "Eduardo", "Vanessa", "Leonardo", "Aline"
+        ];
+
+        const containerConvidados = document.getElementById('lista-convidados');
+        convidados.forEach(nome => {
+            containerConvidados.innerHTML += `<li>${nome}</li>`;
+        });
+
+        // Lógica da lista de compras (10 a 20 itens)
+        const listaDesejos = [
+            { item: "Picanha", quantidade: "3 kg", tipo: "Sólido", imagem: "🥩" },
+            { item: "Linguiça Toscana", quantidade: "3 kg", tipo: "Sólido", imagem: "🌭" },
+            { item: "Asa de Frango", quantidade: "3 kg", tipo: "Sólido", imagem: "🍗" },
+            { item: "Pão de Alho", quantidade: "1.5 kg", tipo: "Sólido", imagem: "🧄" },
+            { item: "Farofa Temperada", quantidade: "1.5 kg", tipo: "Sólido", imagem: "🥣" },
+            { item: "Cerveja Pilsen", quantidade: "20 Litros", tipo: "Líquido", imagem: "🍺" },
+            { item: "Refrigerante Cola", quantidade: "10 Litros", tipo: "Líquido", imagem: "🥤" },
+            { item: "Refrigerante Guaraná", quantidade: "5 Litros", tipo: "Líquido", imagem: "🥤" },
+            { item: "Suco Natural", quantidade: "5 Litros", tipo: "Líquido", imagem: "🧃" },
+            { item: "Água Mineral", quantidade: "5 Litros", tipo: "Líquido", imagem: "💧" },
+            { item: "Carvão", quantidade: "10 kg", tipo: "Diversos", imagem: "🔥" },
+            { item: "Sal Grosso", quantidade: "1 kg", tipo: "Diversos", imagem: "🧂" },
+            { item: "Gelo", quantidade: "3 Pacotes", tipo: "Diversos", imagem: "🧊" }
+        ];
+
+        const containerLista = document.getElementById('lista-compras');
+        listaDesejos.forEach(produto => {
+            containerLista.innerHTML += `
+                <div class="item">
+                    <div class="emoji-img">${produto.imagem}</div>
+                    <div class="detalhes">
+                        <strong>${produto.item}</strong><br>
+                        Comprar: ${produto.quantidade} <em>(${produto.tipo})</em>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+</html>
